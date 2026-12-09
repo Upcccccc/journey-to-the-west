@@ -1,3 +1,4 @@
+import {animateChange} from './motion.js';
 const $ = (selector) => document.querySelector(selector);
 const modal = $('#modal');
 let data, selected, lastFocus;
@@ -29,10 +30,10 @@ function selectNode(id, sync = true) {
   });
   document.querySelectorAll('[data-node]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.node === selected.id)));
   document.querySelectorAll('#result-rows tr').forEach(row => row.classList.toggle('selected', row.dataset.record === selected.id));
-  if (sync) syncURL();
+  if (sync) {syncURL(); animateChange($('.inspector'));}
 }
 function setView(view, sync = true) {
-  const results = view === 'results'; $('#map-view').hidden = results; $('#results-view').hidden = !results;
+  const results = view === 'results'; $('#map-view').hidden = results; $('#results-view').hidden = !results; if(sync) animateChange($(results ? '#results-view' : '#map-view'));
   document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === (results ? 'results' : 'map'))));
   if (sync && selected) syncURL();
 }

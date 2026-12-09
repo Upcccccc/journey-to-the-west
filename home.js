@@ -1,3 +1,4 @@
+import {animateChange} from './motion.js';
 const $ = (selector) => document.querySelector(selector);
 const modal = $('#modal');
 let data, selected, lastFocus;
@@ -23,7 +24,7 @@ function proposal(kind = 'workstream') {
   const content = document.createElement('div');
   const intro = document.createElement('p'); intro.textContent = 'Start with one question, the closest existing work, one experiment that could answer it, and what help you need. Maintainers review submissions before they appear on the website.';
   const links = document.createElement('div'); links.className = 'actions';
-  for (const [label, href] of [['Propose on GitHub', 'https://github.com/Upcccccc/journey-to-the-west/issues/new?title=%5BWorkstream%5D%20'], ['Discuss on Discord', 'https://discord.gg/5Fk3XsjWY']]) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.className = 'text-link'; links.append(a); }
+  for (const [label, href] of [['Prepare with the Skill', './contribute.html'], ['Propose on GitHub', 'https://github.com/Upcccccc/journey-to-the-west/issues/new?title=%5BWorkstream%5D%20'], ['Discuss on Discord', 'https://discord.gg/5Fk3XsjWY']]) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.className = 'text-link'; links.append(a); }
   content.append(intro, links); showDialog('Propose a workstream', content);
 }
 $('#propose')?.addEventListener('click', () => proposal()); $('#evaluation')?.addEventListener('click', () => proposal('evaluation'));
@@ -37,7 +38,7 @@ $('#offer')?.addEventListener('click', () => {
     const brief = `Compute offer\nHardware: ${hardware}\nAvailable time: ${availability}\nHow I can help: ${$('#conditions').value.trim() || 'Please discuss with me.'}\n\nPlease share the experiment ID, verified code commit, resource cap and expected outputs. No credentials are included in this note.`;
     const pre = document.createElement('pre'); pre.textContent = brief;
     const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'button outline'; copy.textContent = 'Copy offer text';
-    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(brief); notify('Copied. You can paste it into the community at https://discord.gg/5Fk3XsjWY.'); } catch { notify('Clipboard access unavailable. Select and copy the text above.'); } });
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(brief); copy.textContent = 'Copied'; setTimeout(()=>copy.textContent = 'Copy offer text',2000); notify('Copied. Ready to share in Discord.'); } catch { notify('Clipboard access unavailable. Select and copy the text above.'); } });
     const note = document.createElement('p'); note.className = 'small'; note.textContent = 'Prepared locally. Not sent. Closing this dialog discards the note.';
     $('#offer-output').replaceChildren(pre, copy, note);
   });
@@ -54,7 +55,7 @@ function filterCards(sync=true){
  document.querySelectorAll('.work-card').forEach(card=>{const match=(filter==='all'||card.dataset.topic===filter)&&((card.dataset.search||'')+' '+card.textContent.toLowerCase()).includes(q);card.hidden=!match;if(match)count++;});
  text('#result-count',`${count} workstream${count===1?'':'s'}`);$('#directory-empty').hidden=count>0;
  document.querySelectorAll('[data-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===filter)));
- if(sync){const u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(filter!=='all')u.searchParams.set('topic',filter);else u.searchParams.delete('topic');history.replaceState(null,'',u);}
+ if(sync){document.querySelectorAll('.work-card:not([hidden])').forEach(card=>animateChange(card,4));const u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');if(filter!=='all')u.searchParams.set('topic',filter);else u.searchParams.delete('topic');history.replaceState(null,'',u);}
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;filterCards();}));
 search?.addEventListener('input',()=>filterCards());filterCards(false);
