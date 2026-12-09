@@ -27,7 +27,7 @@ function proposal(kind = 'workstream') {
   for (const [label, href] of [['Prepare with the Skill', './contribute.html'], ['Propose on GitHub', 'https://github.com/Upcccccc/journey-to-the-west/issues/new?title=%5BWorkstream%5D%20'], ['Discuss on Discord', 'https://discord.gg/5Fk3XsjWY']]) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.className = 'text-link'; links.append(a); }
   content.append(intro, links); showDialog('Propose a workstream', content);
 }
-$('#propose')?.addEventListener('click', () => proposal()); $('#evaluation')?.addEventListener('click', () => proposal('evaluation'));
+$('#evaluation')?.addEventListener('click', () => proposal('evaluation'));
 $('#offer')?.addEventListener('click', () => {
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `<p>Describe what you can offer. This form prepares a note on your device; it does not submit or store it.</p><form id="offer-form"><label for="hardware">GPU model, count and memory</label><input id="hardware" name="hardware" autocomplete="off" required maxlength="180" placeholder="e.g. 2 GPUs, 80 GB each…"><label for="availability">Available time</label><input id="availability" name="availability" autocomplete="off" required maxlength="180" placeholder="e.g. one weekend, uninterrupted…"><label for="conditions">How you would like to help</label><textarea id="conditions" name="conditions" maxlength="500" placeholder="Run a reproduction yourself, offer a temporary account, or provide cloud credits…"></textarea><button class="button primary" type="submit">Prepare offer text</button></form><div id="offer-output" aria-live="polite"></div>`;
@@ -43,7 +43,7 @@ $('#offer')?.addEventListener('click', () => {
     $('#offer-output').replaceChildren(pre, copy, note);
   });
 });
-$('#propose-bottom')?.addEventListener('click', () => proposal());
+
 fetch('./experiments.json').then(r => r.json()).then(result => data = result).catch(() => {});
 let filter = new URLSearchParams(location.search).get('topic') || 'all';
 if (!['all','looping','attention'].includes(filter)) filter='all';
