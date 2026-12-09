@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="A design prototype for an open research community: follow experiments, reproduce results, and contribute compute.">
+  <title>Journey to the West — Open questions. Shared experiments.</title>
+  <link rel="icon" href="./mark.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header class="site-header wrap"><a class="brand journey-brand" href="./"><img class="cloud-mark" src="./mark.svg" width="40" height="40" alt=""><span>Journey to the West<small>Shared compute. Open research.</small></span></a><nav aria-label="Main navigation"><a href="./#workstreams">Workstreams</a><a href="./#compute">Compute</a><a href="./team.html">Team</a><a href="./#community">Community</a></nav><a class="button outline" href="https://discord.gg/5Fk3XsjWY">Join Discord</a></header>
+<main id="main"><div class="wrap"><a class="back-link" href="./#workstreams">All workstreams</a></div>
+  <section class="project-title wrap"><p class="breadcrumb">LLM architecture / Looping</p><h1>When should a model reuse its layers?</h1><p>Follow a question through random and learned layer selection. Each node records the change, result and what remains uncertain.</p><p class="project-authors">Workstream: Yuchen & Michael · Research snapshot, December 2026</p><div class="researchers"><a class="researcher-link" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><img src="./assets/yuchen.png" alt="" width="28" height="28"><span>Yuchen</span></a><a class="researcher-link" href="https://x.com/Xinming01122" aria-label="Michael Li on X"><img src="./assets/michael.png" alt="" width="28" height="28"><span>Michael</span></a></div></section>
+  <section class="research wrap" id="research" aria-labelledby="map-heading">
+    <div class="section-heading"><div><p class="breadcrumb">Research / LLM architecture</p><h2 id="map-heading">The experiment trail</h2></div><div class="view-switch" role="group" aria-label="Research view"><button data-view="map" aria-pressed="true">Experiment map</button><button data-view="results" aria-pressed="false">Results</button></div></div>
+    <div class="workspace">
+      <div id="map-view" class="map-view">
+        <div class="map-caption"><span>Looping</span><span>Choose an experiment to inspect its evidence</span></div>
+        <div class="tree">
+          <div class="tree-root"><button class="node reference" data-node="full"><span class="node-status">Reference</span><strong>Full looping</strong><span>24 layers, reused 4 times</span></button></div>
+          <div class="branches">
+            <div class="branch"><button class="node positive" data-node="idea1"><span class="node-status">✓ Improved in this run</span><strong>Idea 1 · Random selection</strong><span>Skip layers early in training</span><b>0.76894 <small>validation BPB</small></b></button></div>
+            <div class="branch"><button class="node negative" data-node="idea2"><span class="node-status">× No improvement</span><strong>Idea 2 · Token selection</strong><span>Learn 12 layers per token</span><b>0.78121 <small>validation BPB · A</small></b></button></div>
+            <div class="branch"><button class="node positive" data-node="idea3"><span class="node-status">✓ Improved vs reference</span><strong>Idea 3 · Learned selection</strong><span>Learn which regional pairs to keep</span><b>0.76967 <small>validation BPB</small></b></button></div>
+          </div>
+          <div class="follow-up"><span class="follow-line" aria-hidden="true"></span><button class="node proposed" data-node="next"><span class="node-status">Proposed follow-up to Idea 1</span><strong>Does regional coverage matter?</strong><span>Compare grouped and unrestricted selection</span></button></div>
+        </div>
+        <p class="map-legend">✓ Better than the named reference in one run. × No improvement in this setup.<br>Neither mark is a claim that a research direction is proved or exhausted.</p>
+      </div>
+      <div id="results-view" class="results-view" hidden><h3>Results at a shared model-compute budget</h3><p>3.91 × 10¹⁹ modeled training FLOPs. One seed. Lower BPB is better.</p><div class="table-scroll"><table><caption>Looping comparison, primary validation panel</caption><thead><tr><th>Experiment</th><th>Updates</th><th>Validation BPB ↓</th><th>Difference vs full</th></tr></thead><tbody id="result-rows"></tbody></table></div><p class="table-note">Budget excludes evaluation and optimizer work. Idea 1 uses expected random-mask cost; Idea 3 uses realized mask cost. Small differences need replication.</p></div>
+      <aside class="inspector" aria-labelledby="detail-title"><div class="inspector-top"><span id="detail-status" class="pill"></span><span class="small">Evidence snapshot</span></div><h3 id="detail-title"></h3><p id="detail-summary"></p><dl id="detail-metrics" class="metrics"></dl><div class="finding"><h4>What we learned</h4><p id="detail-finding"></p></div><div class="caveat"><h4>Still open</h4><p id="detail-limit"></p></div><div class="detail-actions"><button id="evidence-button" class="button outline">Read experiment record</button><a class="text-link" href="https://discord.gg/5Fk3XsjWY">Discuss this work</a></div></aside>
+    </div>
+    <p class="source-note">Research snapshot, December 2026. Reproduction packages are being prepared; see each experiment record for the setup and limitations.</p>
+  </section>
+
+<section class="graph-figure wrap"><h2>Training progress and the remaining gap</h2><figure><a href="./assets/looping-comparison.png"><img src="./assets/looping-comparison.png" loading="lazy" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></a><figcaption>Original audited comparison, December 6. Full looping: 0.775978; random selection: 0.768938; learned selection: 0.769669. Lower validation BPB is better. The learned policy improves on full looping but does not beat random selection in this seed.</figcaption></figure></section></main>
+<footer class="wrap"><span class="brand">Journey to the West</span><p>Shared compute. Open research.</p><a href="https://github.com/Upcccccc/journey-to-the-west">Website source</a></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">JavaScript is needed for selecting experiments. The research links above still work. See the repository for the complete records.</p></noscript>
+</body>
+</html>

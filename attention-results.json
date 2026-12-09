@@ -1,0 +1,110 @@
+{
+  "source": "Team experiment records, December 8, 2026",
+  "snapshotDate": "2026-12-08",
+  "evidenceLevel": "Reported in research notes; raw training artifacts not re-audited in this website task.",
+  "models": [
+    {
+      "name": "(reference only) ScalarRes QKV",
+      "steps": 7773,
+      "status": "Complete",
+      "bpb": 0.711656
+    },
+    {
+      "name": "Baseline (no embed norm)",
+      "steps": 7809,
+      "status": "Complete",
+      "bpb": 0.724376
+    },
+    {
+      "name": "+No W_v +single head +norm input +special idx",
+      "steps": 8779,
+      "status": "Complete",
+      "bpb": 0.725973
+    },
+    {
+      "name": "+No W_v +single head +norm input +interleaved 11 layers",
+      "steps": 8833,
+      "status": "Complete",
+      "bpb": 0.725733
+    },
+    {
+      "name": "+No W_v +single head +norm input +S-only 6 layers (SSSL)",
+      "steps": 8270,
+      "status": "Complete",
+      "bpb": 0.726413
+    },
+    {
+      "name": "+No W_v +single head +norm input +L-only 5 layers",
+      "steps": 8308,
+      "status": "Complete",
+      "bpb": 0.724561
+    },
+    {
+      "name": "+No W_v +single head +norm input + all 6 L layers (SSSL)",
+      "steps": 8416,
+      "status": "Complete",
+      "bpb": 0.723988
+    },
+    {
+      "name": "+No W_v +single head +norm input + all 6 L layers (SSSL) +current x values",
+      "steps": 8416,
+      "status": "Complete",
+      "bpb": 0.725075
+    },
+    {
+      "name": "+No W_v +single head +norm input + all 6 L layers (SSSL) +attention sink",
+      "steps": 8416,
+      "status": "Complete",
+      "bpb": 0.723008
+    },
+    {
+      "name": "Baseline (no embed norm) +attention sink on all 6 L layers (SSSL)",
+      "steps": 7809,
+      "status": "Complete",
+      "bpb": 0.724533
+    },
+    {
+      "name": "+W_o @ W_v decompose +single head  +norm input",
+      "steps": 9250,
+      "status": "Standby",
+      "bpb": null
+    },
+    {
+      "name": "+No W_o",
+      "steps": 9113,
+      "status": "Standby",
+      "bpb": null
+    },
+    {
+      "name": "(ablate) +No W_v +single head -no norm input",
+      "steps": 8779,
+      "status": "Complete",
+      "bpb": 0.726054
+    },
+    {
+      "name": "(ablate) +No W_v +multi-head + v_scale low rank",
+      "steps": 8329,
+      "status": "Complete",
+      "bpb": 0.727451
+    },
+    {
+      "name": "(ablate) +No W_v +multi-head + v_scale full rank",
+      "steps": 6589,
+      "status": "Complete",
+      "bpb": 0.730768
+    },
+    {
+      "name": "(ablate) +No W_v -no norm input +avg attn",
+      "steps": 8072,
+      "status": "Complete",
+      "bpb": 0.726356
+    },
+    {
+      "name": "(ablate)+No W_v +multi-head",
+      "steps": 8072,
+      "status": "Complete",
+      "bpb": 0.728077
+    }
+  ],
+  "publicRelatedPost": "https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html"
+}

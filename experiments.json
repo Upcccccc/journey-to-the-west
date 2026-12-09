@@ -1,0 +1,68 @@
+{
+  "publicationState": "prototype",
+  "provenance": "Author-supplied audited snapshot, December 6, 2026. Full release links pending. Do not interpret as a public registry.",
+  "discordInvite": "https://discord.gg/5Fk3XsjWY",
+  "budget": "3.91e19 modeled training FLOPs",
+  "records": [
+    {
+      "id": "full",
+      "title": "Full looping",
+      "status": "Reference",
+      "summary": "Run all 24 layers in order, four times, sharing the same parameters across passes.",
+      "bpb": 0.7759784423,
+      "steps": 2049,
+      "finding": "This is the matched looping reference. It trains on fewer tokens than the sparse-training variants at the same modeled compute budget.",
+      "limit": "The comparison tests a training recipe at fixed compute. It does not isolate extra tokens from the effect of layer dropping.",
+      "setup": "24 layers \u00d7 4 loops; 1,048,576 tokens per update; seed 42; full-layer evaluation.",
+      "parent": null
+    },
+    {
+      "id": "idea1",
+      "title": "Random layer selection",
+      "status": "Improved in one run",
+      "summary": "Always run the first and last 4 layers. Early in training, randomly keep 2 of 4 layers in each middle region, in every loop.",
+      "bpb": 0.7689379998,
+      "steps": 2358,
+      "finding": "Lower validation BPB than full looping at the shared model-compute budget. Skipping work allows about 15% more training tokens.",
+      "limit": "One seed. We have not separated the benefit of regional coverage, extra tokens and the dropping schedule.",
+      "setup": "First 943 updates: regional 2-of-4 selection, retained residual change \u00d72. Final 1415 updates and all evaluations: all layers. First/last 4 run every loop.",
+      "parent": "full"
+    },
+    {
+      "id": "idea2",
+      "title": "Token-level layer selection",
+      "status": "No improvement",
+      "summary": "A learns 12 selected layers and their weights for each token. B adds a penalty encouraging more balanced layer use.",
+      "bpb": 0.781212,
+      "steps": 2049,
+      "finding": "A and B finish above the full-looping reference. B's final BPB is 0.782221. This implementation computes every layer before masking its contribution.",
+      "limit": "Masking does not provide actual sparse-compute savings here. These runs do not rule out a more efficient implementation of learned selection.",
+      "setup": "4 shared loops; 12 of 24 selected per token; selected weights sum to 12. B adds a 0.01 usage-balancing term during training, not to validation BPB.",
+      "parent": "full"
+    },
+    {
+      "id": "idea3",
+      "title": "Learned regional selection",
+      "status": "Improved vs full",
+      "summary": "Keep Idea 1's schedule and mandatory layers. Learn which pair to keep in each middle region, instead of drawing pairs uniformly.",
+      "bpb": 0.7696690486,
+      "steps": 2358,
+      "finding": "Better than full looping, but 0.000731 BPB worse than random selection in the paired run. Learned preferences did not add a gain here.",
+      "limit": "This is an input-independent policy, not a per-token selector. A single run cannot establish a general ranking of learned and random selection.",
+      "setup": "96 learned policy logits: 4 loops \u00d7 4 regions \u00d7 6 layer pairs. 90% learned distribution + 10% uniform exploration. Same 943 sparse / 1415 full updates as Idea 1.",
+      "parent": "full"
+    },
+    {
+      "id": "next",
+      "title": "Does regional coverage matter?",
+      "status": "Proposed experiment",
+      "summary": "Keep Idea 1's full recipe, but choose 8 of the middle 16 layers without the four regional quotas.",
+      "bpb": null,
+      "steps": null,
+      "finding": "This contrast would test whether keeping coverage across depth helps beyond generic random layer dropping.",
+      "limit": "Not trained. An owner, frozen run configuration, compute estimate and published source commit are needed before requesting resources.",
+      "setup": "Proposed: same first/last 4 layers every loop, early dropping, \u00d72 retained residual change, full-layer tail and evaluation. Recount realized attention-window cost.",
+      "parent": "idea1"
+    }
+  ]
+}
