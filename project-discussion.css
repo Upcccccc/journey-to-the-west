@@ -1,0 +1,15 @@
+.discussion-dialog { width: min(34rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1.5rem; border: 1px solid #bfc5bd; border-radius: 12px; color: #20251f; background: #faf9f5; }
+.discussion-dialog::backdrop { background: rgb(20 28 24 / 45%); }
+.discussion-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.discussion-dialog h2 { margin: 0; font-size: 1.4rem; }
+.discussion-dialog p { line-height: 1.6; }
+.discussion-dialog .discussion-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 1.2rem; }
+.discussion-dialog a { color: #275b3f; text-underline-offset: 3px; }
+.discussion-dialog .discussion-actions a { padding: .65rem .9rem; border: 1px solid #758d7c; border-radius: 6px; }
+.discussion-dialog button { background: transparent; border: 0; font: inherit; cursor: pointer; padding: .3rem; }
+.discussion-dialog :focus-visible { outline: 3px solid #497659; outline-offset: 3px; }
+.discussion-dialog small { display: block; line-height: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .discussion-dialog[open] { animation: discussion-enter 150ms ease-out; }
+  @keyframes discussion-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+}

@@ -1,0 +1,23 @@
+{
+  "guild_id": "1580085187927216190",
+  "forum_id": "1580420773393469542",
+  "bot_id": "1580718494947999784",
+  "invite_url": "https://discord.gg/5Fk3XsjWY",
+  "site_url": "https://upcccccc.github.io/journey-to-the-west/",
+  "projects": [
+    {
+      "id": "looping",
+      "title": "Random dropout in looped LMs",
+      "summary": "Discuss experiments on reusing model layers, compare results, and share independent reproductions.",
+      "tag_ids": ["1580421271282253934"],
+      "thread_id": "1580435051345223741"
+    },
+    {
+      "id": "single-head",
+      "title": "Single-head attention with token embeddings as values",
+      "summary": "Discuss the attention simplification experiments and share independent reproductions.",
+      "tag_ids": ["1580421271282253934"],
+      "thread_id": "1580434963575218176"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Install in the PUBLIC deployment repository as .github/workflows/publish.yml.
+# Never use pull_request_target or expose DISCORD_BOT_TOKEN to proposal branches.
+name: Publish site and project discussions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: yulin-production-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind approved projects and render links
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.YULINLAB }}
+        run: python3 .github/scripts/discord_projects.py --site . --sync --render
+      - name: Persist discussion identifiers
+        if: ${{ always() }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add discord-projects.json projects/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update project discussion links'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Prepare website artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/yulin-site"
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='*.tmp' ./ "$RUNNER_TEMP/yulin-site/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/yulin-site
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="./detail.css">
   <script src="../project-rows.js" defer></script>
+  <link rel="stylesheet" href="../project-discussion.css">
+  <script src="../project-discussion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +24,7 @@
         <button class="resource paper" type="button" disabled title="Paper link unavailable"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper unavailable</button>
         <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/reasearch-looping"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
         <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
-        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</button>
+        <a class="resource" href="https://discord.com/channels/1580085187927216190/1580435051345223741" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
       </div>
       <table class="project-facts" aria-label="Project details">
         <tbody>
@@ -75,5 +77,15 @@
       </section>
     </article>
   </main>
+<!-- project-discussion:start -->
+  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title">
+    <header><h2 id="discussion-title">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
+    <p>Random dropout in looped LMs</p>
+    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
+    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
+    <p>New here? Join the community first, then return here to open the project discussion.</p>
+    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  </dialog>
+<!-- project-discussion:end -->
 </body>
 </html>
