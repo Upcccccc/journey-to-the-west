@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="./homepage.css">
   <script src="./project-rows.js" defer></script>
   <script src="./submit-project.js?v=4" defer></script>
+  <link rel="stylesheet" href="./project-discussion.css">
+  <script src="./project-discussion.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +68,7 @@
             <div class="actions">
               <a class="action open-project" href="./projects/single-head.html" aria-label="Open Single-Head Full Attention">Open</a>
               <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
-              <button class="action" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</button>
+              <a class="action" href="https://discord.com/channels/1580085187927216190/1580434963575218176" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-single-head" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
         </article>
@@ -121,7 +123,7 @@
             <div class="actions">
               <a class="action open-project" href="./projects/looping.html" aria-label="Open Random Dropout in Looped LMs">Open</a>
               <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
-              <button class="action" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</button>
+              <a class="action" href="https://discord.com/channels/1580085187927216190/1580435051345223741" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-looping" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
         </article>
@@ -172,5 +174,27 @@
       </div>
     </section>
   </main>
+<!-- project-discussion:start -->
+
+  <dialog id="project-discussion-looping" class="discussion-dialog" aria-labelledby="discussion-title-looping">
+    <header><h2 id="discussion-title-looping">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
+    <p>Random dropout in looped LMs</p>
+    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
+    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
+    <p>New here? Join the community first, then return here to open the project discussion.</p>
+    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  </dialog>
+
+
+  <dialog id="project-discussion-single-head" class="discussion-dialog" aria-labelledby="discussion-title-single-head">
+    <header><h2 id="discussion-title-single-head">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
+    <p>Single-head attention with token embeddings as values</p>
+    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
+    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
+    <p>New here? Join the community first, then return here to open the project discussion.</p>
+    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  </dialog>
+
+<!-- project-discussion:end -->
 </body>
 </html>

@@ -135,6 +135,9 @@ def sync(config, api, create=False, save=lambda: None):
 
 
 def render(config, site):
+    homepage = site / 'index.html'
+    home = homepage.read_text() if homepage.exists() else None
+    home_dialogs = []
     for project in config['projects']:
         page = site / 'projects' / (project['id'] + '.html')
         text = page.read_text()
@@ -165,6 +168,33 @@ def render(config, site):
         else:
             text = text.replace('</body>', block + '\n</body>')
         page.write_text(text)
+        if home is not None:
+            dialog_id = 'project-discussion-' + project['id']
+            card_anchor = anchor.replace('class="resource"', 'class="action"').replace('./icons.svg', './projects/icons.svg').replace('aria-controls="project-discussion"', 'aria-controls="' + dialog_id + '"')
+            matched = 0
+            def update_card(match):
+                nonlocal matched
+                card = match.group(0)
+                if f'href="./projects/{project["id"]}.html"' not in card:
+                    return card
+                card, count = re.subn(r'<(?:button|a)\b[^>]*>\s*<svg aria-hidden="true"><use href="\./projects/icons.svg#icon-collab"/></svg>Collab</(?:button|a)>', lambda _: card_anchor, card)
+                if count != 1:
+                    raise ValueError('Expected one homepage Collab control in ' + project['id'])
+                matched += 1
+                return card
+            home = re.sub(r'<article class="card">.*?</article>', update_card, home, flags=re.S)
+            if not matched:
+                raise ValueError('Homepage card missing for ' + project['id'])
+            home_dialogs.append(block.replace(BEGIN, '').replace(END, '').replace('id="project-discussion"', 'id="' + dialog_id + '"').replace('discussion-title', 'discussion-title-' + project['id']))
+    if home is not None:
+        if './project-discussion.js' not in home:
+            home = home.replace('</head>', '  <link rel="stylesheet" href="./project-discussion.css">\n  <script src="./project-discussion.js" defer></script>\n</head>')
+        home_block = BEGIN + '\n' + '\n'.join(home_dialogs) + '\n' + END
+        if BEGIN in home:
+            home = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: home_block, home, flags=re.S)
+        else:
+            home = home.replace('</body>', home_block + '\n</body>')
+        homepage.write_text(home)
 
 
 def main():
