@@ -1,9 +1,9 @@
 ---
 name: nimbus-workstream
-description: Interview a researcher and turn supplied research notes, results and evidence into a Nimbus Community workstream draft. Use for new workstreams or updates prepared for community review.
+description: Interview a researcher and turn supplied research notes, results and evidence into a Yulin 玉林 workstream draft. Use for new workstreams or updates prepared for community review.
 ---
 
-# Nimbus workstream
+# Yulin 玉林 workstream
 
 Help the researcher explain one question, the experiments tried, what the evidence supports and what help would move the work forward. Research may come from any field.
 

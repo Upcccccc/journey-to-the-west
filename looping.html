@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f6fa">
   <meta name="description" content="A design prototype for an open research community: follow experiments, reproduce results, and contribute compute.">
-  <title>Nimbus Community — Open questions. Shared experiments.</title>
-  <link rel="icon" href="./mark.svg?v=2" type="image/svg+xml">
+  <title>Yulin 玉林 — Open questions. Shared experiments.</title>
+  <link rel="icon" href="./ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./motion.css"><script type="module" src="./motion.js"></script>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
-<header class="site-header wrap"><a class="brand journey-brand" href="./"><img class="cloud-mark" src="./mark.svg" width="40" height="40" alt=""><span>Nimbus Community<small>Shared compute. Open research.</small></span></a><nav aria-label="Main navigation"><a href="./#workstreams">Workstreams</a><a href="./#compute">Compute</a><a href="./team.html">Team</a><a href="./#community">Community</a></nav><a class="button outline" href="https://discord.gg/5Fk3XsjWY">Join Discord</a></header>
+<header class="site-header wrap"><a class="brand journey-brand" href="./"><img class="cloud-mark" src="./ginkgo.svg" width="40" height="40" alt=""><span>Yulin<small>Shared compute. Open research.</small></span></a><nav aria-label="Main navigation"><a href="./#workstreams">Workstreams</a><a href="./#compute">Compute</a><a href="./team.html">Team</a><a href="./#community">Community</a></nav><a class="button outline" href="https://discord.gg/5Fk3XsjWY"><img src="./assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></header>
 <main id="main"><div class="wrap"><a class="back-link" href="./#workstreams">All workstreams</a></div>
-  <section class="project-title wrap"><p class="breadcrumb">LLM architecture / Looping</p><h1>When should a model reuse its layers?</h1><p>Follow a question through random and learned layer selection. Each node records the change, result and what remains uncertain.</p><p class="project-authors">Workstream: Yuchen, Muyu & Michael · Research snapshot, December 2026</p><div class="researchers"><a class="researcher-link" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><img src="./assets/yuchen.png" alt="" width="28" height="28"><span>Yuchen</span></a><a class="researcher-link" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><img src="./assets/muyu.png" alt="" width="28" height="28"><span>Muyu</span></a><a class="researcher-link" href="https://x.com/Xinming01122" aria-label="Michael Li on X"><img src="./assets/michael.png" alt="" width="28" height="28"><span>Michael</span></a></div></section>
+  <section class="project-title wrap"><p class="breadcrumb">LLM architecture / Looping</p><h1>When should a model reuse its layers?</h1><p>Follow a question through random and learned layer selection. Each node records the change, result and what remains uncertain.</p><p class="project-authors">Workstream: Yuchen, Muyu & Michael · Research snapshot, December 2026</p><div class="researchers"><a class="researcher-link" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><img src="./assets/yuchen.png" alt="" width="28" height="28"><span>Yuchen</span></a><a class="researcher-link" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><img src="./assets/muyu-graduation.png" alt="" width="28" height="28"><span>Muyu</span></a><a class="researcher-link" href="https://x.com/Xinming01122" aria-label="Michael Li on X"><img src="./assets/michael.png" alt="" width="28" height="28"><span>Michael</span></a></div></section>
   <section class="research wrap" id="research" aria-labelledby="map-heading">
     <div class="section-heading"><div><p class="breadcrumb">Research / LLM architecture</p><h2 id="map-heading">The experiment trail</h2></div><div class="view-switch" role="group" aria-label="Research view"><button data-view="map" aria-pressed="true">Experiment map</button><button data-view="results" aria-pressed="false">Results</button></div></div>
     <div class="workspace">
@@ -38,7 +38,7 @@
   </section>
 
 <section class="graph-figure wrap"><h2>Training progress and the remaining gap</h2><figure><a href="./assets/looping-comparison.png"><img src="./assets/looping-comparison.png" loading="lazy" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></a><figcaption>Original audited comparison, December 6. Full looping: 0.775978; random selection: 0.768938; learned selection: 0.769669. Lower validation BPB is better. The learned policy improves on full looping but does not beat random selection in this seed.</figcaption></figure></section></main>
-<footer class="wrap"><span class="brand">Nimbus Community</span><p>Shared compute. Open research.</p><a href="https://github.com/Upcccccc/journey-to-the-west">Website source</a></footer>
+<footer class="wrap"><span class="brand">Yulin 玉林</span><p>Shared compute. Open research.</p><a href="https://github.com/Upcccccc/journey-to-the-west">Website source</a></footer>
 <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="wrap">JavaScript is needed for selecting experiments. The research links above still work. See the repository for the complete records.</p></noscript>

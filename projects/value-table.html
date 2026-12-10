@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learned Value-Vector Table — Yulin 玉林</title>
+  <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="./detail.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="34" height="34" alt="">Yulin</a>
+    <nav aria-label="Main navigation"><a href="../contributors.html"><img src="../assets/person.svg" width="16" height="16" alt=""> <span>Contributors</span></a><a href="https://discord.gg/5Fk3XsjWY"><img src="../assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></nav>
+  </header>
+  <main id="main" class="project-sheet">
+    <article>
+      <h1>Learned Value-Vector Table</h1>
+      <div class="resource-links">
+        <a class="resource paper" href="https://arxiv.org/abs/2606.02780"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
+        <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/research/bank_of_values"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
+        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
+      </div>
+      <table class="project-facts" aria-label="Project details">
+        <tbody>
+          <tr>
+            <th scope="row">Authors</th>
+            <td>
+              <ul class="authors">
+                <li>Muyu He<a class="profile" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
+                <li>Yuchen Liu<a class="profile" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
+                <li>Qingya Huang</li>
+                <li>Li Zhang</li>
+              </ul>
+            </td>
+          </tr>
+          <tr><th scope="row">Status</th><td><span class="project-status published">Published</span></td></tr>
+          <tr><th scope="row">Launch date</th><td><time datetime="2026-06-01">June 1, 2026</time></td></tr>
+        </tbody>
+      </table>
+      <section class="project-section abstract">
+        <h2>Abstract</h2>
+        <p>Does a deep attention layer need the surrounding context to decide what value a token carries? Bank of Values gives each layer in the last third of a transformer a table indexed by token identity. The layer reads a value from its table each time it encounters that token. In experiments with 135M- and 780M-parameter models, the tables lowered validation loss. The larger model also improved its average score across 21 benchmarks. Adding a context-dependent value back into these layers yielded little further benchmark gain.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

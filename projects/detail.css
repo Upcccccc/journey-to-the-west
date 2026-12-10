@@ -1,0 +1,78 @@
+.project-sheet {
+  width: min(780px, 88%);
+  margin-inline: auto;
+  padding-block: clamp(44px, 6vw, 82px) 80px;
+}
+.project-sheet h1 {
+  max-width: 19ch;
+  font-size: clamp(44px, 5.6vw, 78px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 38px; }
+.resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: 15px/1.35 'DM Sans', Arial, sans-serif;
+}
+.resource svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.resource.paper { background: var(--ink); border-color: var(--ink); color: white; }
+a.resource:hover { border-color: var(--ink); }
+a.paper:hover { background: #3a413b; }
+.resource:disabled { color: #636a63; background: #f5f6f3; border-color: #e2e5df; }
+.project-facts { width: 100%; border-collapse: collapse; border-block: 1px solid #a9b0a6; }
+.project-facts tr + tr { border-top: 1px solid #e1e4dd; }
+.project-facts th, .project-facts td { text-align: left; vertical-align: baseline; padding: 14px 0; }
+.project-facts th { width: 23%; padding-right: 14px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.project-facts td { font-size: 16px; }
+.project-facts .project-status { display: inline-block; margin: 0; }
+.authors { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; list-style: none; }
+.authors li { display: inline-flex; align-items: center; gap: 2px; line-height: 1.75; }
+.profile { display: inline-grid; place-items: center; width: 26px; height: 26px; color: #475148; border-radius: 4px; }
+.profile:hover { background: #edf2ed; color: black; }
+.profile svg { width: 13px; height: 13px; fill: currentColor; }
+.project-sheet h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.04em; }
+.abstract p { margin: 13px 0 0; max-width: 66ch; color: #333a34; font: 20px/1.58 var(--serif); }
+@media (max-width: 640px) {
+  .project-sheet { width: calc(100% - 36px); padding-block: 38px 50px; }
+  .project-facts th { width: 98px; }
+  .authors { gap: 3px 12px; }
+  .resource-links { margin-block: 20px 28px; }
+}
+
+.proposals { margin-top: 38px; }
+.proposal-scroll { margin-top: 16px; overflow-x: auto; }
+.proposal-scroll:focus-visible { outline: 2px solid #2058a1; outline-offset: 3px; }
+.proposals table { width: 100%; min-width: 590px; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.45; }
+.proposals thead { background: #f4f5f2; border-block: 1px solid var(--line); }
+.proposals th, .proposals td { padding: 12px 10px; vertical-align: top; }
+.proposals tbody tr { border-bottom: 1px solid var(--line); }
+.proposals th[scope="row"] { width: 23%; font-weight: 500; }
+.proposals tbody td:nth-child(2) { width: 34%; }
+.proposal-status { display: inline-block; white-space: nowrap; padding: 2px 9px; border-radius: 12px; font-size: 12px; }
+.proposal-status.done { background: #edf3ed; color: #34543a; }
+.proposal-status.need-help { background: #faf0dc; color: #755018; }
+.proposal-status.blocked { background: #f9eae5; color: #823828; }
+.proposal-status.discarded { background: #eceeec; color: #495149; }
+
+.project-section { margin-top: 36px; }
+.project-section > p { max-width: 66ch; margin: 12px 0 0; line-height: 1.58; }
+.project-row.findings-row { grid-auto-columns: 84%; gap: 16px; padding-bottom: 8px; }
+.finding {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.finding-plot { display: grid; place-items: center; padding: 12px; }
+.finding-plot img { display: block; width: 100%; height: clamp(160px, 28vw, 275px); object-fit: contain; }
+.finding figcaption, .finding-text p { margin: 0; padding: 16px 20px; color: var(--muted); line-height: 1.5; }
+.finding strong { display: block; margin-bottom: 5px; color: var(--ink); font: 24px/1.15 var(--serif); }
+.finding figcaption { border-top: 1px solid var(--line); }
+.finding-text { display: grid; align-items: center; background: #f8f9f6; }

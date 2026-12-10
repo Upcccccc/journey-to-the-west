@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random dropout in looped LMs — Yulin 玉林</title>
+  <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="./detail.css">
+  <script src="../project-rows.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <a class="wordmark" href="../" aria-label="Yulin home"><img src="../ginkgo.svg" width="34" height="34" alt="">Yulin</a>
+    <nav aria-label="Main navigation"><a href="../contributors.html"><img src="../assets/person.svg" width="16" height="16" alt=""> <span>Contributors</span></a><a href="https://discord.gg/5Fk3XsjWY"><img src="../assets/discord.svg" width="16" height="16" alt=""> <span>Discord</span></a></nav>
+  </header>
+  <main id="main" class="project-sheet">
+    <article>
+      <h1>Random dropout in looped LMs</h1>
+      <div class="resource-links">
+        <button class="resource paper" type="button" disabled title="Paper link unavailable"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper unavailable</button>
+        <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/reasearch-looping"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
+        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
+        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</button>
+      </div>
+      <table class="project-facts" aria-label="Project details">
+        <tbody>
+          <tr>
+            <th scope="row">Authors</th>
+            <td>
+              <ul class="authors">
+                <li>Yuchen Liu<a class="profile" href="https://x.com/YuchenL52766559" aria-label="Yuchen Liu on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
+                <li>Muyu He<a class="profile" href="https://x.com/HeMuyu0327" aria-label="Muyu He on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
+                <li>Xinming Li<a class="profile" href="https://x.com/Xinming01122" aria-label="Xinming Li on X"><svg aria-hidden="true"><use href="./icons.svg#x"/></svg></a></li>
+              </ul>
+            </td>
+          </tr>
+          <tr><th scope="row">Status</th><td><span class="project-status ongoing">Ongoing</span></td></tr>
+          <tr><th scope="row">Launch date</th><td><time datetime="2027-01-22">January 22, 2027</time></td></tr>
+        </tbody>
+      </table>
+      <section class="project-section abstract">
+        <h2>Abstract</h2>
+        <p>A looped language model runs the same layers several times for each token. We tested whether it could learn more at a fixed compute budget by skipping half the middle layers at random during the first 40% of training, then restoring them. In one run, this lowered validation loss, though the cheaper updates also let the model see about 15% more tokens.</p>
+      </section>
+      <section class="project-section collection" aria-labelledby="findings">
+        <div class="collection-header">
+          <h2 id="findings">Findings</h2>
+          <div class="row-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Previous finding" aria-controls="findings-row">←</button>
+            <button type="button" data-step="1" aria-label="Next finding" aria-controls="findings-row">→</button>
+          </div>
+        </div>
+        <div class="project-row findings-row" id="findings-row" tabindex="0" role="region" aria-labelledby="findings">
+          <figure class="finding">
+            <a class="finding-plot" href="../assets/looping-comparison.png"><img loading="lazy" src="../assets/looping-comparison.png" alt="Audited comparison of full looping, random regional selection and learned regional selection, with training progress and final validation BPB."></a>
+            <figcaption><strong>Early dropout lowered validation loss.</strong> At the same training compute, loss fell from 0.7760 to 0.7689 bits per byte (BPB). Both models used all layers at evaluation.</figcaption>
+          </figure>
+          <div class="finding finding-text">
+            <p><strong>Random pairs edged out learned pairs.</strong> With the same two-of-four rule in each group of middle layers, learning which pair to keep reached 0.7697 BPB. Drawing pairs at random reached 0.7689 in the paired run.</p>
+          </div>
+          <div class="finding finding-text">
+            <p><strong>Per-token selection raised loss.</strong> Choosing 12 layers per token reached 0.7812 BPB, or 0.7822 with a penalty for uneven use. This implementation still computed every layer before masking.</p>
+          </div>
+        </div>
+      </section>
+      <section class="project-section">
+        <h2>Blocker</h2>
+        <p>We need at least four H100 GPUs to run the dropout schedules at matched training compute.</p>
+      </section>
+      <section class="project-section">
+        <h2>Next step</h2>
+        <p>Compare dropping layers during the first 40% of training with dropping them throughout. Evaluate both runs with all layers active. Then test whether sampling eight of the sixteen middle layers freely works as well as keeping two in each group of four.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

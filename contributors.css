@@ -1,0 +1,53 @@
+.contributors-page { max-width: min(744px, 100svh); padding-block: clamp(20px, 5svh, 44px); }
+.contributors-page h1 { font-size: clamp(38px, 6.7svh, 58px); }
+.contributors-page .collection-header { margin-bottom: clamp(16px, 2.8svh, 24px); }
+#portraits {
+  --gap: clamp(8px, 1.6vw, 20px);
+  display: grid;
+  grid-auto-flow: column;
+  /* The center card, two gaps and two half-cards fit across the viewport. */
+  grid-auto-columns: calc(50% - var(--gap) - 4px);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#portraits::-webkit-scrollbar { display: none; }
+#portraits:focus-visible { outline: 2px solid #2058a1; outline-offset: 4px; }
+#portraits.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+@media (pointer: fine) { #portraits { cursor: grab; } }
+.portrait-card { min-width: 0; border: 1px solid var(--line); scroll-snap-align: center; scroll-snap-stop: always; }
+.portrait-card > img { width: 100%; height: auto; display: block; }
+.portrait-card div { padding: clamp(12px, 1.8vw, 20px); }
+.portrait-card h2 { font-size: clamp(22px, 3.8svh, 34px); }
+.portrait-card p { margin: 8px 0 0; color: var(--muted); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.5; }
+@media (max-width: 640px) {
+  #portraits { margin-inline: -18px; }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.portrait-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+.portrait-links { display: inline-flex; align-items: center; gap: 2px; }
+.portrait-links a, .portrait-links button {
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted);
+}
+.portrait-links a:hover { background: #edf2ed; color: var(--ink); }
+.portrait-links button:disabled img { opacity: .72; }
+.portrait-links img { width: 18px; height: 18px; }
+.portrait-links svg { width: 16px; height: 16px; fill: currentColor; }
+
+@media (min-width: 641px) and (max-height: 700px) {
+  .contributors-page { padding-block: 16px; }
+  .contributors-page h1 { font-size: 38px; }
+  .portrait-card div { padding: 14px; }
+}
+
+/* A wide, short window has more room beside the portrait than below it. */
+@media (min-aspect-ratio: 3/2) and (max-height: 540px) {
+  .contributors-page { max-width: 900px; padding-block: 16px; }
+  .portrait-card { display: grid; grid-template-columns: 38% 1fr; align-items: center; }
+  .portrait-card div { padding: 12px; }
+  .portrait-card h2 { font-size: 22px; }
+  .portrait-card p { font-size: 14px; }
+}
