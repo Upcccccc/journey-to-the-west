@@ -151,7 +151,7 @@ def render(config, site):
         if count != 1:
             raise ValueError('Expected one Collab control in ' + project['id'])
         if '../project-discussion.js' not in text:
-            text = text.replace('</head>', '  <link rel="stylesheet" href="../project-discussion.css">\n  <script src="../project-discussion.js" defer></script>\n</head>')
+            text = text.replace('</head>', '  <link rel="stylesheet" href="../project-discussion.css">\n  <script src="../project-discussion.js?v=2" defer></script>\n</head>')
         title = html.escape(project['title'])
         block = f'''{BEGIN}
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title">
@@ -167,6 +167,7 @@ def render(config, site):
             text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: block, text, flags=re.S)
         else:
             text = text.replace('</body>', block + '\n</body>')
+        text = text.replace('src="../project-discussion.js"', 'src="../project-discussion.js?v=2"')
         page.write_text(text)
         if home is not None:
             dialog_id = 'project-discussion-' + project['id']
@@ -188,12 +189,13 @@ def render(config, site):
             home_dialogs.append(block.replace(BEGIN, '').replace(END, '').replace('id="project-discussion"', 'id="' + dialog_id + '"').replace('discussion-title', 'discussion-title-' + project['id']))
     if home is not None:
         if './project-discussion.js' not in home:
-            home = home.replace('</head>', '  <link rel="stylesheet" href="./project-discussion.css">\n  <script src="./project-discussion.js" defer></script>\n</head>')
+            home = home.replace('</head>', '  <link rel="stylesheet" href="./project-discussion.css">\n  <script src="./project-discussion.js?v=2" defer></script>\n</head>')
         home_block = BEGIN + '\n' + '\n'.join(home_dialogs) + '\n' + END
         if BEGIN in home:
             home = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: home_block, home, flags=re.S)
         else:
             home = home.replace('</body>', home_block + '\n</body>')
+        home = home.replace('src="./project-discussion.js"', 'src="./project-discussion.js?v=2"')
         homepage.write_text(home)
 
 
