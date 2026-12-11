@@ -30,7 +30,7 @@ Use the following HTML as a template. Substitute every braced field with the pro
 
 ### Card
 
-Add one card to the All projects row (`#projects-row`) when the target checkout contains the redesigned homepage. Order cards in each row by the launch date on the detail page, newest first. Recheck the order when a launch date changes. Place the status beside the title. Underneath, list up to the first three authors in detail-page order, using one list item per author. Place a clickable X icon beside each name that has a verified profile on the detail page. Omit the icon when the profile is unknown. Open is the leftmost action and shares the title’s detail-page URL. Include a disabled Agent button on every card and detail page. Add the disabled Collab button after Agent only for ongoing projects.
+Add one card to the All projects row (`#projects-row`) when the target checkout contains the redesigned homepage. Order cards in each row by the launch date on the detail page, newest first. Recheck the order when a launch date changes. Place the status beside the title. Underneath, list up to the first three authors in detail-page order, using one list item per author. Place a clickable X icon beside each name that has a verified profile on the detail page. Omit the icon when the profile is unknown. Open is the leftmost action and shares the title’s detail-page URL. Do not add an Agent button. Every card and detail page has a working Collab control opening the shared in-page discussion/application dialog. After adding the page, run `python3 scripts/discord_projects.py --check --render` in the source checkout, or `.github/scripts/discord_projects.py --site . --check --render` in the public deployment checkout. The renderer adds the control, dialog, and versioned assets. If that renderer is unavailable, preserve an existing matching dialog implementation and ask the maintainer to integrate it; do not invent thread IDs or enable unconfigured applications.
 
 ```html
 <article class="card">
@@ -49,9 +49,7 @@ Add one card to the All projects row (`#projects-row`) when the target checkout 
     <p>{One-sentence summary}</p>
     <div class="actions">
       <a class="action open-project" href="./projects/{slug}.html" aria-label="Open {Title}">Open</a>
-      <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
-      <!-- Ongoing projects only -->
-      <button class="action" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</button>
+      <!-- The shared renderer adds Collab and its in-page form. -->
     </div>
   </div>
 </article>
@@ -90,7 +88,6 @@ Save the page as `projects/{slug}.html` in the integrated website. Use the same 
       <div class="resource-links">
         <a class="resource paper" href="{paper URL}"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
         <a class="resource code" href="{code URL}"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
       </div>
       <table class="project-facts" aria-label="Project details">
         <tbody>

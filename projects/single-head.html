@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="./detail.css">
   <script src="../project-rows.js" defer></script>
-  <link rel="stylesheet" href="../project-discussion.css">
-  <script src="../project-discussion.js?v=2" defer></script>
+  <link rel="stylesheet" href="../project-discussion.css?v=4">
+  <script src="../project-discussion.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,6 @@
       <div class="resource-links">
         <a class="resource paper" href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
         <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/research/bank_of_values"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
         <a class="resource" href="https://discord.com/channels/1580085187927216190/1580434963575218176" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
       </div>
       <table class="project-facts" aria-label="Project details">
@@ -87,13 +86,22 @@
     </article>
   </main>
 <!-- project-discussion:start -->
-  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title">
-    <header><h2 id="discussion-title">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
-    <p>Single-head attention with token embeddings as values</p>
-    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
-    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
-    <p>New here? Join the community first, then return here to open the project discussion.</p>
-    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="single-head" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title">Single-head attention with token embeddings as values</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>Ask questions and share ideas with the community. No team application needed.</p></div><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="single-head-contribution">What would you like to contribute?</label><textarea id="single-head-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="single-head-experience">Relevant experience or links <span>(optional)</span></label><textarea id="single-head-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="single-head-availability">Time or resources you can offer</label><input id="single-head-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="single-head-answer">Additional information</label><textarea id="single-head-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 <!-- project-discussion:end -->
 </body>

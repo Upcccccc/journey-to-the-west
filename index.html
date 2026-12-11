@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="./homepage.css">
   <script src="./project-rows.js" defer></script>
   <script src="./submit-project.js?v=4" defer></script>
-  <link rel="stylesheet" href="./project-discussion.css">
-  <script src="./project-discussion.js?v=2" defer></script>
+  <link rel="stylesheet" href="./project-discussion.css?v=4">
+  <script src="./project-discussion.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -67,7 +67,6 @@
             <p>A hybrid model achieves lower validation loss when each full-attention layer uses a single head with token embeddings as values.</p>
             <div class="actions">
               <a class="action open-project" href="./projects/single-head.html" aria-label="Open Single-Head Full Attention">Open</a>
-              <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
               <a class="action" href="https://discord.com/channels/1580085187927216190/1580434963575218176" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-single-head" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
@@ -90,7 +89,7 @@
             <p>A lookup table gives each token its own value vector in deeper attention layers, improving validation loss in two model sizes.</p>
             <div class="actions">
               <a class="action open-project" href="./projects/value-table.html" aria-label="Open Learned Value-Vector Table">Open</a>
-              <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
+            <a class="action" href="https://discord.com/channels/1580085187927216190/1580420773393469542" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-value-table" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
         </article>
@@ -122,7 +121,6 @@
             <p>We test which layers a transformer can skip when it runs the same stack four times under a fixed training budget.</p>
             <div class="actions">
               <a class="action open-project" href="./projects/looping.html" aria-label="Open Random Dropout in Looped LMs">Open</a>
-              <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
               <a class="action" href="https://discord.com/channels/1580085187927216190/1580435051345223741" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-looping" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
@@ -145,7 +143,7 @@
             <p>Two groups of late Qwen3-8B layers can copy an entity from a prompt when surrounding tokens can attend to it.</p>
             <div class="actions">
               <a class="action open-project" href="./projects/entity-copying.html" aria-label="Open Entity Copying">Open</a>
-              <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
+            <a class="action" href="https://discord.com/channels/1580085187927216190/1580420773393469542" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-entity-copying" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
         </article>
@@ -167,7 +165,7 @@
             <p>Vision-language models produce more reliable plans when they translate scenes into formal problems for a solver.</p>
             <div class="actions">
               <a class="action open-project" href="./projects/vlm-formalizer.html" aria-label="Open VLM-as-Formalizer">Open</a>
-              <button class="action agent" type="button" disabled><svg aria-hidden="true"><use href="./projects/icons.svg#icon-agent"/></svg>Agent</button>
+            <a class="action" href="https://discord.com/channels/1580085187927216190/1580420773393469542" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion-vlm-formalizer" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./projects/icons.svg#icon-collab"/></svg>Collab</a>
             </div>
           </div>
         </article>
@@ -176,23 +174,98 @@
   </main>
 <!-- project-discussion:start -->
 
-  <dialog id="project-discussion-looping" class="discussion-dialog" aria-labelledby="discussion-title-looping">
-    <header><h2 id="discussion-title-looping">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
-    <p>Random dropout in looped LMs</p>
-    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
-    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
-    <p>New here? Join the community first, then return here to open the project discussion.</p>
-    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  <dialog id="project-discussion-entity-copying" class="discussion-dialog" aria-labelledby="discussion-title-entity-copying" data-project="entity-copying" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title-entity-copying">Entity Copying</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="entity-copying-contribution">What would you like to contribute?</label><textarea id="entity-copying-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="entity-copying-experience">Relevant experience or links <span>(optional)</span></label><textarea id="entity-copying-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="entity-copying-availability">Time or resources you can offer</label><input id="entity-copying-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="entity-copying-answer">Additional information</label><textarea id="entity-copying-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 
 
-  <dialog id="project-discussion-single-head" class="discussion-dialog" aria-labelledby="discussion-title-single-head">
-    <header><h2 id="discussion-title-single-head">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
-    <p>Single-head attention with token embeddings as values</p>
-    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
-    <div class="discussion-actions"><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
-    <p>New here? Join the community first, then return here to open the project discussion.</p>
-    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  <dialog id="project-discussion-looping" class="discussion-dialog" aria-labelledby="discussion-title-looping" data-project="looping" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title-looping">Random dropout in looped LMs</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>Ask questions and share ideas with the community. No team application needed.</p></div><a href="https://discord.com/channels/1580085187927216190/1580435051345223741" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="looping-contribution">What would you like to contribute?</label><textarea id="looping-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="looping-experience">Relevant experience or links <span>(optional)</span></label><textarea id="looping-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="looping-availability">Time or resources you can offer</label><input id="looping-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="looping-answer">Additional information</label><textarea id="looping-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
+  </dialog>
+
+
+  <dialog id="project-discussion-single-head" class="discussion-dialog" aria-labelledby="discussion-title-single-head" data-project="single-head" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title-single-head">Single-head attention with token embeddings as values</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>Ask questions and share ideas with the community. No team application needed.</p></div><a href="https://discord.com/channels/1580085187927216190/1580434963575218176" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="single-head-contribution">What would you like to contribute?</label><textarea id="single-head-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="single-head-experience">Relevant experience or links <span>(optional)</span></label><textarea id="single-head-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="single-head-availability">Time or resources you can offer</label><input id="single-head-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="single-head-answer">Additional information</label><textarea id="single-head-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
+  </dialog>
+
+
+  <dialog id="project-discussion-value-table" class="discussion-dialog" aria-labelledby="discussion-title-value-table" data-project="value-table" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title-value-table">Learned Value-Vector Table</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="value-table-contribution">What would you like to contribute?</label><textarea id="value-table-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="value-table-experience">Relevant experience or links <span>(optional)</span></label><textarea id="value-table-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="value-table-availability">Time or resources you can offer</label><input id="value-table-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="value-table-answer">Additional information</label><textarea id="value-table-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
+  </dialog>
+
+
+  <dialog id="project-discussion-vlm-formalizer" class="discussion-dialog" aria-labelledby="discussion-title-vlm-formalizer" data-project="vlm-formalizer" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title-vlm-formalizer">VLM-as-formalizer</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="vlm-formalizer-contribution">What would you like to contribute?</label><textarea id="vlm-formalizer-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="vlm-formalizer-experience">Relevant experience or links <span>(optional)</span></label><textarea id="vlm-formalizer-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="vlm-formalizer-availability">Time or resources you can offer</label><input id="vlm-formalizer-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="vlm-formalizer-answer">Additional information</label><textarea id="vlm-formalizer-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 
 <!-- project-discussion:end -->

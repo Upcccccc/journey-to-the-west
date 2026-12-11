@@ -7,6 +7,8 @@
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="./detail.css">
+<link rel="stylesheet" href="../project-discussion.css?v=4">
+  <script src="../project-discussion.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +22,7 @@
       <div class="resource-links">
         <a class="resource paper" href="https://arxiv.org/abs/2606.02780"><svg aria-hidden="true"><use href="./icons.svg#paper"/></svg>Paper</a>
         <a class="resource code" href="https://github.com/RiddleHe/nanochat/tree/research/bank_of_values"><svg aria-hidden="true"><use href="./icons.svg#code"/></svg>Code</a>
-        <button class="resource" type="button" disabled><svg aria-hidden="true"><use href="./icons.svg#icon-agent"/></svg>Agent</button>
+      <a class="resource" href="https://discord.com/channels/1580085187927216190/1580420773393469542" data-project-discussion aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>
       </div>
       <table class="project-facts" aria-label="Project details">
         <tbody>
@@ -45,5 +47,24 @@
       </section>
     </article>
   </main>
+<!-- project-discussion:start -->
+  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="value-table" data-application-api="">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title">Learned Value-Vector Table</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
+      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
+      <form data-application-form>
+        <label for="value-table-contribution">What would you like to contribute?</label><textarea id="value-table-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="value-table-experience">Relevant experience or links <span>(optional)</span></label><textarea id="value-table-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="value-table-availability">Time or resources you can offer</label><input id="value-table-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="value-table-answer">Additional information</label><textarea id="value-table-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
+  </dialog>
+<!-- project-discussion:end -->
 </body>
 </html>

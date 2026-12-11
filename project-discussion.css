@@ -1,14 +1,33 @@
-.discussion-dialog { width: min(34rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1.5rem; border: 1px solid #bfc5bd; border-radius: 12px; color: #20251f; background: #faf9f5; }
-.discussion-dialog::backdrop { background: rgb(20 28 24 / 45%); }
+.discussion-dialog { width: min(42rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; box-sizing: border-box; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #bfc5bd; border-radius: 12px; color: #20251f; background: #faf9f5; }
+.discussion-dialog::backdrop { background: rgb(20 28 24 / 48%); }
+.discussion-dialog [hidden] { display: none !important; }
 .discussion-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
-.discussion-dialog h2 { margin: 0; font-size: 1.4rem; }
-.discussion-dialog p { line-height: 1.6; }
-.discussion-dialog .discussion-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 1.2rem; }
+.discussion-dialog h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.discussion-dialog h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.discussion-dialog p { line-height: 1.5; margin: .5rem 0; }
+.discussion-dialog .collab-eyebrow { font: .7rem/1.4 system-ui, sans-serif; letter-spacing: .12em; color: #66725f; margin: 0 0 .55rem; }
+.collab-discussion { padding: 1rem; margin: 1.3rem 0; background: #edf0e8; border-radius: 8px; }
+.collab-discussion p { font-size: .9rem; }
+.collab-discussion a { display: inline-block; margin-top: .4rem; font-weight: 600; }
+.collab-application { border-top: 1px solid #d6dace; padding-top: 1.2rem; }
 .discussion-dialog a { color: #275b3f; text-underline-offset: 3px; }
-.discussion-dialog .discussion-actions a { padding: .65rem .9rem; border: 1px solid #758d7c; border-radius: 6px; }
 .discussion-dialog button { background: transparent; border: 0; font: inherit; cursor: pointer; padding: .3rem; }
+.discussion-dialog button:disabled { cursor: not-allowed; opacity: .5; }
 .discussion-dialog :focus-visible { outline: 3px solid #497659; outline-offset: 3px; }
-.discussion-dialog small { display: block; line-height: 1.5; }
+.discussion-dialog small { display: block; line-height: 1.5; margin-top: 1.2rem; font-size: .8rem; color: #576050; }
+.discussion-dialog label { display: block; font: 600 .9rem/1.5 system-ui, sans-serif; margin-top: 1rem; }
+.discussion-dialog label span { font-weight: 400; color: #63705d; }
+.discussion-dialog textarea, .discussion-dialog input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; font: .95rem/1.5 system-ui, sans-serif; color: #20251f; background: #fff; border: 1px solid #bfc5bd; border-radius: 6px; padding: .7rem; margin-top: .4rem; }
+.discussion-dialog textarea { min-height: 5rem; resize: vertical; }
+.discussion-dialog .collab-consent { display: flex; align-items: start; gap: .5rem; font-weight: 400; font-size: .8rem; }
+.collab-consent input { margin-top: .25rem; }
+.discussion-dialog .collab-submit, .discussion-dialog .collab-login { border: 1px solid #275b3f; border-radius: 6px; padding: .65rem 1rem; margin-top: .7rem; font-size: .9rem; }
+.discussion-dialog .collab-submit { background: #275b3f; color: #fff; }
+.discussion-dialog [data-application-message] { font-size: .85rem; color: #576050; }
+.discussion-dialog [data-application-result] { padding-block: 1rem; }
+.discussion-dialog [data-application-question] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.discussion-dialog [data-application-refresh] { display: block; text-decoration: underline; margin-top: 1rem; }
+.card .actions [data-project-discussion] { position: relative; z-index: 2; pointer-events: auto; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .discussion-dialog[open] { animation: discussion-enter 150ms ease-out; }
   @keyframes discussion-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }

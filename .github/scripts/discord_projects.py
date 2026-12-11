@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 GUILD = '1580085187927216190'
@@ -55,8 +55,15 @@ def load_config(path):
         raise ValueError('Unexpected server, forum, bot or website destination')
     if not re.fullmatch(r'https://discord\.gg/[A-Za-z0-9-]+', config['invite_url']):
         raise ValueError('Invalid Discord invite')
+    application_base = config.get('application_base_url', '')
+    if application_base:
+        parsed = urlparse(application_base)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ('', '/'):
+            raise ValueError('Application service must be an HTTPS origin')
     seen = set()
     for project in config['projects']:
+        if not isinstance(project.get('applications_open', False), bool):
+            raise ValueError('applications_open must be a boolean')
         slug = project['id']
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) or len(slug) > 40 or slug in seen:
             raise ValueError('Invalid or duplicate project ID')
@@ -138,65 +145,73 @@ def render(config, site):
     homepage = site / 'index.html'
     home = homepage.read_text() if homepage.exists() else None
     home_dialogs = []
-    for project in config['projects']:
-        page = site / 'projects' / (project['id'] + '.html')
+    bindings = {p['id']: p for p in config['projects']}
+    application_base = config.get('application_base_url', '').rstrip('/')
+
+    def assets(text, prefix):
+        text = re.sub(r'<link[^>]+href="[.]+/project-discussion.css[^" ]*"[^>]*>\s*', '', text)
+        text = re.sub(r'<script[^>]+src="[.]+/project-discussion.js[^" ]*"[^>]*>\s*</script>\s*', '', text)
+        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=4">\n  <script src="{prefix}/project-discussion.js?v=4" defer></script>\n</head>')
+
+    def replace_block(text, block):
+        if BEGIN in text:
+            return re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: block, text, flags=re.S)
+        return text.replace('</body>', block + '\n</body>')
+
+    for page in sorted((site / 'projects').glob('*.html')):
         text = page.read_text()
-        if not project.get('thread_id'):
-            raise ValueError('Cannot publish an unbound discussion')
-        url = 'https://discord.com/channels/' + GUILD + '/' + project['thread_id']
-        anchor = (f'<a class="resource" href="{url}" data-project-discussion '
-                  'aria-haspopup="dialog" aria-controls="project-discussion" target="_blank" rel="noopener noreferrer">'
+        if 'class="resource-links"' not in text:
+            continue
+        slug = page.stem
+        project = bindings.get(slug, {})
+        title = html.escape(project.get('title') or html.unescape(re.search(r'<h1>(.*?)</h1>', text, re.S).group(1)))
+        thread = project.get('thread_id')
+        url = f'https://discord.com/channels/{GUILD}/{thread or FORUM}'
+        ready = bool(application_base and project.get('applications_open'))
+        endpoint = html.escape(application_base if ready else '')
+        discussion_label = 'Open project discussion ↗' if thread else 'Browse community projects ↗'
+        discussion_note = 'Ask questions and share ideas with the community. No team application needed.' if thread else 'A dedicated discussion has not been configured for this project yet.'
+        anchor = (f'<a class="resource" href="{url}" data-project-discussion aria-haspopup="dialog" '
+                  'aria-controls="project-discussion" target="_blank" rel="noopener noreferrer">'
                   '<svg aria-hidden="true"><use href="./icons.svg#icon-collab"/></svg>Collab</a>')
         text, count = re.subn(r'<(?:button|a)\b[^>]*>\s*<svg aria-hidden="true"><use href="\./icons.svg#icon-collab"/></svg>Collab</(?:button|a)>', anchor, text)
-        if count != 1:
-            raise ValueError('Expected one Collab control in ' + project['id'])
-        if '../project-discussion.js' not in text:
-            text = text.replace('</head>', '  <link rel="stylesheet" href="../project-discussion.css">\n  <script src="../project-discussion.js?v=2" defer></script>\n</head>')
-        title = html.escape(project['title'])
+        if not count:
+            text = re.sub(r'(<div class="resource-links">.*?)(</div>)', lambda m: m[1] + anchor + '\n      ' + m[2], text, count=1, flags=re.S)
         block = f'''{BEGIN}
-  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title">
-    <header><h2 id="discussion-title">Discuss this project</h2><form method="dialog"><button aria-label="Close discussion options">✕</button></form></header>
-    <p>{title}</p>
-    <p>Ask a question, share a reproduction, or offer help in this project's Discord discussion.</p>
-    <div class="discussion-actions"><a href="{url}" target="_blank" rel="noopener noreferrer">Open project discussion ↗</a><a href="{config['invite_url']}" target="_blank" rel="noopener noreferrer">Join Yulin Lab ↗</a></div>
-    <p>New here? Join the community first, then return here to open the project discussion.</p>
-    <small>This opens a public community discussion. Joining the project team or accessing private resources requires the project owner's approval. An application form is not available yet.</small>
+  <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="{slug}" data-application-api="{endpoint}">
+    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title">{title}</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
+    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>{discussion_note}</p></div><a href="{url}" target="_blank" rel="noopener noreferrer">{discussion_label}</a></section>
+    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
+      <p data-application-message role="status">{'Connect Discord to submit without leaving this page.' if ready else 'Applications are not open yet. You can preview the form below; nothing will be sent.'}</p>
+      <button type="button" class="collab-login" data-application-login {'disabled' if not ready else ''}>Connect Discord</button>
+      <form data-application-form>
+        <label for="{slug}-contribution">What would you like to contribute?</label><textarea id="{slug}-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
+        <label for="{slug}-experience">Relevant experience or links <span>(optional)</span></label><textarea id="{slug}-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
+        <label for="{slug}-availability">Time or resources you can offer</label><input id="{slug}-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
+        <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
+        <button type="submit" class="collab-submit" disabled>Send application</button>
+      </form>
+      <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="{slug}-answer">Additional information</label><textarea id="{slug}-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
+    </section>
+    <small>New here? <a href="{config['invite_url']}" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
   </dialog>
 {END}'''
-        if BEGIN in text:
-            text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: block, text, flags=re.S)
-        else:
-            text = text.replace('</body>', block + '\n</body>')
-        text = text.replace('src="../project-discussion.js"', 'src="../project-discussion.js?v=2"')
-        page.write_text(text)
+        page.write_text(assets(replace_block(text, block), '..'))
         if home is not None:
-            dialog_id = 'project-discussion-' + project['id']
-            card_anchor = anchor.replace('class="resource"', 'class="action"').replace('./icons.svg', './projects/icons.svg').replace('aria-controls="project-discussion"', 'aria-controls="' + dialog_id + '"')
-            matched = 0
+            dialog_id = 'project-discussion-' + slug
+            card_anchor = anchor.replace('class="resource"', 'class="action"').replace('./icons.svg', './projects/icons.svg').replace('aria-controls="project-discussion"', f'aria-controls="{dialog_id}"')
             def update_card(match):
-                nonlocal matched
                 card = match.group(0)
-                if f'href="./projects/{project["id"]}.html"' not in card:
+                if f'href="./projects/{slug}.html"' not in card:
                     return card
                 card, count = re.subn(r'<(?:button|a)\b[^>]*>\s*<svg aria-hidden="true"><use href="\./projects/icons.svg#icon-collab"/></svg>Collab</(?:button|a)>', lambda _: card_anchor, card)
-                if count != 1:
-                    raise ValueError('Expected one homepage Collab control in ' + project['id'])
-                matched += 1
+                if not count:
+                    card = re.sub(r'(<div class="actions">.*?)(</div>)', lambda m: m[1] + card_anchor + '\n            ' + m[2], card, count=1, flags=re.S)
                 return card
             home = re.sub(r'<article class="card">.*?</article>', update_card, home, flags=re.S)
-            if not matched:
-                raise ValueError('Homepage card missing for ' + project['id'])
-            home_dialogs.append(block.replace(BEGIN, '').replace(END, '').replace('id="project-discussion"', 'id="' + dialog_id + '"').replace('discussion-title', 'discussion-title-' + project['id']))
+            home_dialogs.append(block.replace(BEGIN, '').replace(END, '').replace('id="project-discussion"', f'id="{dialog_id}"').replace('discussion-title', 'discussion-title-' + slug))
     if home is not None:
-        if './project-discussion.js' not in home:
-            home = home.replace('</head>', '  <link rel="stylesheet" href="./project-discussion.css">\n  <script src="./project-discussion.js?v=2" defer></script>\n</head>')
-        home_block = BEGIN + '\n' + '\n'.join(home_dialogs) + '\n' + END
-        if BEGIN in home:
-            home = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), lambda _: home_block, home, flags=re.S)
-        else:
-            home = home.replace('</body>', home_block + '\n</body>')
-        home = home.replace('src="./project-discussion.js"', 'src="./project-discussion.js?v=2"')
-        homepage.write_text(home)
+        homepage.write_text(assets(replace_block(home, BEGIN + '\n' + '\n'.join(home_dialogs) + '\n' + END), '.'))
 
 
 def main():
