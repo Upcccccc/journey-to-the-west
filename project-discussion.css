@@ -28,7 +28,37 @@
 .discussion-dialog [data-application-question] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .discussion-dialog [data-application-refresh] { display: block; text-decoration: underline; margin-top: 1rem; }
 .card .actions [data-project-discussion] { position: relative; z-index: 2; pointer-events: auto; cursor: pointer; }
+.discussion-dialog { width: min(38rem, calc(100vw - 2rem)); border-radius: 18px; box-shadow: 0 24px 80px #15271c30; }
+.discussion-dialog .collab-project-name { margin-top: .7rem; color: #596354; font-size: .95rem; }
+.discussion-dialog [data-collab-close] { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.discussion-dialog [data-collab-close]:hover { background: #e7ece2; }
+.collab-tabs { display: flex; gap: .3rem; background: #e9ede4; border-radius: 10px; padding: .3rem; margin-top: 1.3rem; }
+.collab-tabs [role=tab] { flex: 1; border-radius: 7px; padding: .7rem; color: #53614e; font-size: .9rem; }
+.collab-tabs [aria-selected=true] { background: #fffefa; color: #254e35; box-shadow: 0 1px 5px #1f392015; font-weight: 600; }
+.collab-tabs [role=tab]:hover { color: #203e2c; background: #f5f7f0; }
+.collab-discussion { margin: 1rem 0 0; padding: 1.3rem; }
+.collab-badge { display: block; font: .65rem/1.4 system-ui, sans-serif; letter-spacing: .1em; color: #64735c; margin-bottom: .7rem; }
+.collab-discussion a { padding: .65rem 0; }
+.collab-application { border: 0; padding-top: 1.3rem; }
+.discussion-dialog .collab-description { font-size: .8rem; color: #64705f; }
+.discussion-dialog fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+.discussion-dialog .collab-preview-label { color: #6b7364; font: .75rem/1.5 system-ui, sans-serif; }
+.discussion-dialog .collab-preview-toggle { display: flex; width: 100%; justify-content: space-between; border-block: 1px solid #dce1d6; padding: .8rem 0; margin-top: 1rem; color: #31533d; font-size: .85rem; }
+.discussion-dialog .collab-submit:not(:disabled):hover { background: #1c442c; }
+.discussion-dialog .collab-login:not(:disabled):hover { background: #e7ede1; }
+[data-project-discussion]:hover { background: #e5ede2; border-color: #477253; box-shadow: 0 3px 10px #23412c18; }
+[data-project-discussion]:focus-visible { outline: 3px solid #497659; outline-offset: 3px; }
+[data-project-discussion]:active { background: #d9e5d5; }
 @media (prefers-reduced-motion: no-preference) {
-  .discussion-dialog[open] { animation: discussion-enter 150ms ease-out; }
-  @keyframes discussion-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  [data-project-discussion], .discussion-dialog button { transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+  [data-project-discussion]:hover { transform: translateY(-2px); }
+  [data-project-discussion]:active { transform: translateY(0) scale(.98); }
+  .discussion-dialog[open] { animation: collab-enter 180ms ease-out; }
+  .discussion-dialog[open]::backdrop { animation: collab-backdrop-in 180ms ease-out; }
+  .discussion-dialog.is-closing { animation: collab-exit 140ms ease-in forwards; }
+  .discussion-dialog.is-closing::backdrop { animation: collab-backdrop-out 140ms ease-in forwards; }
+  @keyframes collab-enter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes collab-exit { to { opacity: 0; transform: translateY(6px) scale(.99); } }
+  @keyframes collab-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes collab-backdrop-out { to { opacity: 0; } }
 }

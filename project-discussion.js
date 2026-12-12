@@ -1,5 +1,6 @@
 (() => {
   const states = new Map();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const labels = {pending:'Waiting for the project owner to review your application.',needs_info:'The owner has requested more information.',grant_pending:'Approved. Private channel access is being set up.',approved:'You have joined the project team.',rejected:'Your application was declined.',revoke_pending:'Your workspace access is being removed.',revoked:'Your project membership has ended.'};
   function setup(dialog) {
     const state = {dialog, api:dialog.dataset.applicationApi, auth:null, popup:null, application:null};
@@ -21,7 +22,7 @@
       q('[data-application-form]').hidden=!!a||!!result.reviewer;
       q('[data-application-result]').hidden=!a;
       if(result.reviewer){message('You manage this project. Use the review inbox to review applications.');return;}
-      if(!a){message(`Connected as ${result.username}. Your answers go only to this project's reviewers.`);q('.collab-submit').disabled=false;return;}
+      if(!a){message(`Connected as ${result.username}. Your answers go only to this project's reviewers.`);q('.collab-submit').disabled=false;q('.collab-submit').textContent='Send application';return;}
       message(`Application for ${result.username}`);
       q('[data-application-status]').textContent=labels[a.status]||a.status;
       q('[data-application-question]').textContent=a.question||a.decision_note||'';
@@ -44,9 +45,9 @@
     q('[data-application-form]').addEventListener('submit',async event=>{
       event.preventDefault();
       if(!state.auth){message(state.api?'Connect Discord before submitting.':'Applications are not open yet. Nothing has been sent.');return;}
-      const button=q('[data-application-form] button[type=submit]');button.disabled=true;
+      const button=q('[data-application-form] button[type=submit]');button.disabled=true;button.textContent='Sending…';
       try{show(await api('POST',Object.fromEntries(new FormData(event.target))));}
-      catch(error){message(error.message);button.disabled=false;}
+      catch(error){message(error.message);button.disabled=false;button.textContent='Send application';}
     });
     q('[data-application-answer]').addEventListener('submit',async event=>{
       event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;
@@ -54,10 +55,40 @@
       catch(error){message(error.message);}finally{button.disabled=false;}
     });
     q('[data-application-refresh]').addEventListener('click',refresh);
-    dialog.addEventListener('close',()=>state.trigger?.focus());
+    const tabs=[...dialog.querySelectorAll('[data-collab-tab]')];
+    function selectTab(tab,focus=false){
+      tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+      dialog.querySelectorAll('[data-collab-panel]').forEach(panel=>panel.hidden=panel.dataset.collabPanel!==tab.dataset.collabTab);
+      dialog.scrollTop=0;if(focus)tab.focus();
+    }
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>selectTab(tab));
+      tab.addEventListener('keydown',event=>{let next;
+        if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+        else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+        else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;
+        if(next!==undefined){event.preventDefault();selectTab(tabs[next],true);}
+      });
+    });
+    q('[data-form-preview]').addEventListener('click',event=>{
+      const toggle=event.currentTarget,open=toggle.getAttribute('aria-expanded')!=='true';
+      toggle.setAttribute('aria-expanded',String(open));q('[data-application-form]').hidden=!open;
+      toggle.innerHTML=open?'Hide form preview <span aria-hidden="true">↑</span>':'View form preview <span aria-hidden="true">↓</span>';
+    });
+    function close(){
+      if(dialog.classList.contains('is-closing'))return;
+      if(reducedMotion.matches){dialog.close();return;}
+      dialog.classList.add('is-closing');
+      const finish=()=>{clearTimeout(timer);dialog.removeEventListener('animationend',ended);dialog.classList.remove('is-closing');dialog.close();};
+      const ended=event=>{if(event.target===dialog&&event.animationName==='collab-exit')finish();};
+      const timer=setTimeout(finish,220);dialog.addEventListener('animationend',ended);
+    }
+    q('[data-collab-close]').addEventListener('click',close);
+    dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+    dialog.addEventListener('close',()=>{dialog.classList.remove('is-closing');state.trigger?.focus();});
     dialog.addEventListener('click',event=>{
       if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();
-      if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();
+      if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)close();
     });
     return state;
   }

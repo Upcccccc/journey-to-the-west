@@ -151,7 +151,7 @@ def render(config, site):
     def assets(text, prefix):
         text = re.sub(r'<link[^>]+href="[.]+/project-discussion.css[^" ]*"[^>]*>\s*', '', text)
         text = re.sub(r'<script[^>]+src="[.]+/project-discussion.js[^" ]*"[^>]*>\s*</script>\s*', '', text)
-        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=4">\n  <script src="{prefix}/project-discussion.js?v=4" defer></script>\n</head>')
+        return text.replace('</head>', f'<link rel="stylesheet" href="{prefix}/project-discussion.css?v=5">\n  <script src="{prefix}/project-discussion.js?v=5" defer></script>\n</head>')
 
     def replace_block(text, block):
         if BEGIN in text:
@@ -179,18 +179,20 @@ def render(config, site):
             text = re.sub(r'(<div class="resource-links">.*?)(</div>)', lambda m: m[1] + anchor + '\n      ' + m[2], text, count=1, flags=re.S)
         block = f'''{BEGIN}
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="{slug}" data-application-api="{endpoint}">
-    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title">{title}</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
-    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>{discussion_note}</p></div><a href="{url}" target="_blank" rel="noopener noreferrer">{discussion_label}</a></section>
-    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
-      <p data-application-message role="status">{'Connect Discord to submit without leaving this page.' if ready else 'Applications are not open yet. You can preview the form below; nothing will be sent.'}</p>
-      <button type="button" class="collab-login" data-application-login {'disabled' if not ready else ''}>Connect Discord</button>
-      <form data-application-form>
+    <header><div><p class="collab-eyebrow">YULIN COMMUNITY</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">{title}</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="{slug}-discussion-tab" aria-controls="{slug}-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="{slug}-apply-tab" aria-controls="{slug}-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
+    <section class="collab-discussion" role="tabpanel" id="{slug}-discussion-panel" aria-labelledby="{slug}-discussion-tab" data-collab-panel="discussion"><div><span class="collab-badge">OPEN DISCUSSION</span><h3>Explore the idea together.</h3><p>{discussion_note}</p></div><a href="{url}" target="_blank" rel="noopener noreferrer">{discussion_label}</a></section>
+    <section class="collab-application" role="tabpanel" id="{slug}-apply-panel" aria-labelledby="{slug}-apply-tab" data-collab-panel="apply" hidden><h3>Join the project team</h3><p class="collab-description">Owner approval · Private workspace</p>
+      <p data-application-message role="status">{'Connect Discord to send a short introduction to the project owner.' if ready else 'Team applications are not open yet. You can join the public discussion in the meantime.'}</p>
+      <button type="button" class="collab-login" data-application-login {'hidden' if not ready else ''}>Connect Discord</button>
+      <button type="button" class="collab-preview-toggle" data-form-preview aria-expanded="false" aria-controls="{slug}-preview" {'hidden' if ready else ''}>View form preview <span aria-hidden="true">↓</span></button>
+      <form id="{slug}-preview" data-application-form {'hidden' if not ready else ''}><fieldset {'disabled' if not ready else ''}><legend class="collab-preview-label">{'Your introduction' if ready else 'Preview only — this form cannot be submitted yet'}</legend>
         <label for="{slug}-contribution">What would you like to contribute?</label><textarea id="{slug}-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
         <label for="{slug}-experience">Relevant experience or links <span>(optional)</span></label><textarea id="{slug}-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
         <label for="{slug}-availability">Time or resources you can offer</label><input id="{slug}-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
         <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
-        <button type="submit" class="collab-submit" disabled>Send application</button>
-      </form>
+        <button type="submit" class="collab-submit" disabled>{'Connect Discord first' if ready else 'Preview only'}</button>
+      </fieldset></form>
       <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="{slug}-answer">Additional information</label><textarea id="{slug}-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
     </section>
     <small>New here? <a href="{config['invite_url']}" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>

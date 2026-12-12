@@ -7,8 +7,8 @@
   <link rel="icon" href="../ginkgo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../homepage.css">
   <link rel="stylesheet" href="./detail.css">
-<link rel="stylesheet" href="../project-discussion.css?v=4">
-  <script src="../project-discussion.js?v=4" defer></script>
+<link rel="stylesheet" href="../project-discussion.css?v=5">
+  <script src="../project-discussion.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,18 +55,20 @@
   </main>
 <!-- project-discussion:start -->
   <dialog id="project-discussion" class="discussion-dialog" aria-labelledby="discussion-title" data-project="vlm-formalizer" data-application-api="">
-    <header><div><p class="collab-eyebrow">PROJECT COLLABORATION</p><h2 id="discussion-title">VLM-as-formalizer</h2></div><form method="dialog"><button aria-label="Close collaboration dialog">✕</button></form></header>
-    <section class="collab-discussion"><div><h3>Just want to discuss?</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
-    <section class="collab-application"><h3>Apply to join the project</h3><p>The project owner reviews your application before you can enter the private collaboration channel.</p>
-      <p data-application-message role="status">Applications are not open yet. You can preview the form below; nothing will be sent.</p>
-      <button type="button" class="collab-login" data-application-login disabled>Connect Discord</button>
-      <form data-application-form>
+    <header><div><p class="collab-eyebrow">YULIN COMMUNITY</p><h2 id="discussion-title">Collaborate</h2><p class="collab-project-name">VLM-as-formalizer</p></div><button type="button" data-collab-close aria-label="Close collaboration dialog">✕</button></header>
+    <div class="collab-tabs" role="tablist" aria-label="Collaboration options"><button type="button" role="tab" id="vlm-formalizer-discussion-tab" aria-controls="vlm-formalizer-discussion-panel" aria-selected="true" data-collab-tab="discussion">Discussion</button><button type="button" role="tab" id="vlm-formalizer-apply-tab" aria-controls="vlm-formalizer-apply-panel" aria-selected="false" tabindex="-1" data-collab-tab="apply">Apply to join</button></div>
+    <section class="collab-discussion" role="tabpanel" id="vlm-formalizer-discussion-panel" aria-labelledby="vlm-formalizer-discussion-tab" data-collab-panel="discussion"><div><span class="collab-badge">OPEN DISCUSSION</span><h3>Explore the idea together.</h3><p>A dedicated discussion has not been configured for this project yet.</p></div><a href="https://discord.com/channels/1580085187927216190/1580420773393469542" target="_blank" rel="noopener noreferrer">Browse community projects ↗</a></section>
+    <section class="collab-application" role="tabpanel" id="vlm-formalizer-apply-panel" aria-labelledby="vlm-formalizer-apply-tab" data-collab-panel="apply" hidden><h3>Join the project team</h3><p class="collab-description">Owner approval · Private workspace</p>
+      <p data-application-message role="status">Team applications are not open yet. You can join the public discussion in the meantime.</p>
+      <button type="button" class="collab-login" data-application-login hidden>Connect Discord</button>
+      <button type="button" class="collab-preview-toggle" data-form-preview aria-expanded="false" aria-controls="vlm-formalizer-preview" >View form preview <span aria-hidden="true">↓</span></button>
+      <form id="vlm-formalizer-preview" data-application-form hidden><fieldset disabled><legend class="collab-preview-label">Preview only — this form cannot be submitted yet</legend>
         <label for="vlm-formalizer-contribution">What would you like to contribute?</label><textarea id="vlm-formalizer-contribution" name="contribution" maxlength="800" required placeholder="An experiment to reproduce, code to improve, or compute to share…"></textarea>
         <label for="vlm-formalizer-experience">Relevant experience or links <span>(optional)</span></label><textarea id="vlm-formalizer-experience" name="experience" maxlength="800" rows="2" placeholder="A short introduction or a link to your work"></textarea>
         <label for="vlm-formalizer-availability">Time or resources you can offer</label><input id="vlm-formalizer-availability" name="availability" maxlength="160" required placeholder="For example, 4 hours a week">
         <label class="collab-consent"><input type="checkbox" name="consent" value="yes" required> Share these answers with this project's designated reviewers.</label>
-        <button type="submit" class="collab-submit" disabled>Send application</button>
-      </form>
+        <button type="submit" class="collab-submit" disabled>Preview only</button>
+      </fieldset></form>
       <section data-application-result hidden><p data-application-status></p><p data-application-question></p><form data-application-answer hidden><label for="vlm-formalizer-answer">Additional information</label><textarea id="vlm-formalizer-answer" name="answer" maxlength="1500" required></textarea><button class="collab-submit">Send response</button></form><a data-private-workspace hidden target="_blank" rel="noopener noreferrer">Open private workspace ↗</a><button type="button" data-application-refresh>Refresh status</button></section>
     </section>
     <small>New here? <a href="https://discord.gg/5Fk3XsjWY" target="_blank" rel="noopener noreferrer">Join Yulin Lab on Discord ↗</a>. Joining the server does not join a private project team.</small>
